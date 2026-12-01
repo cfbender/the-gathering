@@ -1,0 +1,134 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT r.id AS \"id!: i64\", r.playgroup_id, p.name AS playgroup_name,\n                  r.year AS \"year!: i32\",\n                  r.published_at AS \"published_at: UtcDateTime\",\n                  r.expires_at AS \"expires_at: UtcDateTime\",\n                  r.games_count, r.players_count,\n                  u.display_name AS \"generated_by_name?: String\",\n                  r.updated_at AS \"updated_at: UtcDateTime\"\n           FROM end_step_recaps r\n           JOIN playgroups p ON p.id = r.playgroup_id\n           LEFT JOIN users u ON u.id = r.generated_by_user_id\n           ORDER BY r.year DESC, p.name COLLATE NOCASE ASC",
+  "describe": {
+    "columns": [
+      {
+        "name": "id!: i64",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "end_step_recaps",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "name": "playgroup_id",
+        "ordinal": 1,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "end_step_recaps",
+            "name": "playgroup_id"
+          }
+        }
+      },
+      {
+        "name": "playgroup_name",
+        "ordinal": 2,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "playgroups",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "name": "year!: i32",
+        "ordinal": 3,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "end_step_recaps",
+            "name": "year"
+          }
+        }
+      },
+      {
+        "name": "published_at: UtcDateTime",
+        "ordinal": 4,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "end_step_recaps",
+            "name": "published_at"
+          }
+        }
+      },
+      {
+        "name": "expires_at: UtcDateTime",
+        "ordinal": 5,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "end_step_recaps",
+            "name": "expires_at"
+          }
+        }
+      },
+      {
+        "name": "games_count",
+        "ordinal": 6,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "end_step_recaps",
+            "name": "games_count"
+          }
+        }
+      },
+      {
+        "name": "players_count",
+        "ordinal": 7,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "end_step_recaps",
+            "name": "players_count"
+          }
+        }
+      },
+      {
+        "name": "generated_by_name?: String",
+        "ordinal": 8,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "users",
+            "name": "display_name"
+          }
+        }
+      },
+      {
+        "name": "updated_at: UtcDateTime",
+        "ordinal": 9,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "end_step_recaps",
+            "name": "updated_at"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 0
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false
+    ]
+  },
+  "hash": "eab6979bddb2e9868aa48d22285b07f6da6f5aeccd4792300ee8972a09280e4a"
+}

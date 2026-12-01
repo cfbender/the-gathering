@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO end_step_recaps (\n                       playgroup_id, year, published_at, expires_at, generated_by_user_id,\n                       games_count, players_count, playgroup_payload, inserted_at, updated_at\n                   ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 10
+    },
+    "nullable": []
+  },
+  "hash": "4d1e6a8a103e24a10aea3855cb024e0f92139174e31ff9ff48945d17c95f474f"
+}

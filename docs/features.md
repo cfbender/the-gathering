@@ -236,3 +236,18 @@ time limits; a script that fails falls back to the built-in weights for that pic
 Everforest, Kanagawa, Night Owl, Dracula, Rosé Pine, Solarized, or Monochrome) and a surface style
 (**Liquid glass** or **Classic**). Both are saved to your account, so every device shows them from
 the first paint. Light or dark mode is set per device with the toggle in the navigation.
+
+## End Step (year in review)
+
+An administrator can generate a seasonal **End Step** snapshot under **Admin → Settings → End Step
+(year in review)** (typically in December), choosing the year and an expiration date (defaulting to
+January 15 of the following year). Generating freezes each playgroup's and player's numbers for that
+year so January games do not shift the recap.
+
+While a snapshot is active, signed-in members see an **End Step** banner on the dashboard and an
+**End Step** link in the navigation. Opening it steps through a story deck covering total games and
+time at the table, signature commander, WUBRG color profile, win/loss conditions and MVP card, Elo
+arc, table politics (nemesis, favorite target, table buddy, rival commander), salt report, seat and
+pace archetype, playgroup highlights, and a downloadable PNG share card. Once the expiration date
+passes—or an administrator clicks **Expire now**—the banner, navigation link, and recap disappear
+for members automatically.

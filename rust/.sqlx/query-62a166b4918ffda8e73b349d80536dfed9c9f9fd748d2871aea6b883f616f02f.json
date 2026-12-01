@@ -1,0 +1,86 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT r.id AS \"id!: i64\", r.year AS \"year!: i32\",\n                  r.published_at AS \"published_at: UtcDateTime\",\n                  r.expires_at AS \"expires_at: UtcDateTime\",\n                  r.playgroup_payload,\n                  p.name AS playgroup_name\n           FROM end_step_recaps r\n           JOIN playgroups p ON p.id = r.playgroup_id\n           WHERE r.playgroup_id = ? AND r.published_at <= ? AND r.expires_at > ?\n           ORDER BY r.year DESC\n           LIMIT 1",
+  "describe": {
+    "columns": [
+      {
+        "name": "id!: i64",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "end_step_recaps",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "name": "year!: i32",
+        "ordinal": 1,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "end_step_recaps",
+            "name": "year"
+          }
+        }
+      },
+      {
+        "name": "published_at: UtcDateTime",
+        "ordinal": 2,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "end_step_recaps",
+            "name": "published_at"
+          }
+        }
+      },
+      {
+        "name": "expires_at: UtcDateTime",
+        "ordinal": 3,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "end_step_recaps",
+            "name": "expires_at"
+          }
+        }
+      },
+      {
+        "name": "playgroup_payload",
+        "ordinal": 4,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "end_step_recaps",
+            "name": "playgroup_payload"
+          }
+        }
+      },
+      {
+        "name": "playgroup_name",
+        "ordinal": 5,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "playgroups",
+            "name": "name"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 3
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "62a166b4918ffda8e73b349d80536dfed9c9f9fd748d2871aea6b883f616f02f"
+}

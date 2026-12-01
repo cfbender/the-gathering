@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "UPDATE end_step_recaps\n                   SET published_at = ?, expires_at = ?, generated_by_user_id = ?,\n                       games_count = ?, players_count = ?, playgroup_payload = ?, updated_at = ?\n                   WHERE id = ?",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 8
+    },
+    "nullable": []
+  },
+  "hash": "f0290c315a0112d13d1742698a6e5d08766458798d24cb71c86615a7d22189d4"
+}

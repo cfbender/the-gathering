@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "DELETE FROM end_step_player_recaps WHERE recap_id = ?",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": []
+  },
+  "hash": "da724184ba7e45050d6d87344bbec083753677877ebf483c092bcbf24f22232c"
+}

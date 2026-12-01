@@ -34,6 +34,7 @@ mod discord_summary;
 mod discord_summary_logs;
 mod discord_tracker;
 mod discord_won;
+mod end_step_api;
 mod games;
 mod games_api;
 mod games_move_api;

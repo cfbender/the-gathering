@@ -1,0 +1,26 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT games_count AS \"games_count!: i64\"\n                   FROM end_step_player_recaps\n                   WHERE recap_id = ? AND player_id = ?",
+  "describe": {
+    "columns": [
+      {
+        "name": "games_count!: i64",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "end_step_player_recaps",
+            "name": "games_count"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "a098b4174f603c9d255417e73384561519b9216ba33f09d75d749ec703a1164f"
+}

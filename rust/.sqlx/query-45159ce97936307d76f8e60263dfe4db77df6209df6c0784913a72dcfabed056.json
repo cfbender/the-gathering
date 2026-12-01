@@ -1,0 +1,50 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT pr.player_id AS \"id!: i64\", p.name, pr.games_count AS \"games_count!: i64\"\n           FROM end_step_player_recaps pr\n           JOIN players p ON p.id = pr.player_id\n           WHERE pr.recap_id = ? AND pr.games_count > 0\n           ORDER BY pr.games_count DESC, p.name COLLATE NOCASE ASC",
+  "describe": {
+    "columns": [
+      {
+        "name": "id!: i64",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "end_step_player_recaps",
+            "name": "player_id"
+          }
+        }
+      },
+      {
+        "name": "name",
+        "ordinal": 1,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "players",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "name": "games_count!: i64",
+        "ordinal": 2,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "end_step_player_recaps",
+            "name": "games_count"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "45159ce97936307d76f8e60263dfe4db77df6209df6c0784913a72dcfabed056"
+}

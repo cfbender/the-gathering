@@ -1,0 +1,74 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT id AS \"id!: i64\", year AS \"year!: i32\",\n                  published_at AS \"published_at: UtcDateTime\",\n                  expires_at AS \"expires_at: UtcDateTime\",\n                  games_count\n           FROM end_step_recaps\n           WHERE playgroup_id = ? AND published_at <= ? AND expires_at > ?\n           ORDER BY year DESC\n           LIMIT 1",
+  "describe": {
+    "columns": [
+      {
+        "name": "id!: i64",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "end_step_recaps",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "name": "year!: i32",
+        "ordinal": 1,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "end_step_recaps",
+            "name": "year"
+          }
+        }
+      },
+      {
+        "name": "published_at: UtcDateTime",
+        "ordinal": 2,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "end_step_recaps",
+            "name": "published_at"
+          }
+        }
+      },
+      {
+        "name": "expires_at: UtcDateTime",
+        "ordinal": 3,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "end_step_recaps",
+            "name": "expires_at"
+          }
+        }
+      },
+      {
+        "name": "games_count",
+        "ordinal": 4,
+        "type_info": "Integer",
+        "origin": {
+          "Table": {
+            "table": "end_step_recaps",
+            "name": "games_count"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 3
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "6d0de5024dec354bc539f573fa8123e9a8cd27b4a67b92ed87090e8b8bd0333b"
+}

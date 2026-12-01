@@ -12,6 +12,7 @@ pub mod crypto;
 pub mod db;
 pub mod decklists;
 pub mod discord;
+pub mod end_step;
 pub mod error;
 pub mod games;
 pub mod imports;

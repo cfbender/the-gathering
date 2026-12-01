@@ -13,6 +13,7 @@ import { RecentGames } from "@/components/stats/recent-games"
 import { StatCard } from "@/components/stats/stat-card"
 import { StatsRangeToggle } from "@/components/stats/stats-range-toggle"
 import { WinConditions } from "@/components/stats/win-conditions"
+import { EndStepBanner } from "@/features/end-step/end-step-banner"
 import { SatisfactionBadge } from "@/features/satisfaction/satisfaction"
 import {
   LEADERBOARD_MIN_GAMES,
@@ -65,6 +66,8 @@ function HomePage() {
         </div>
         <StatsRangeToggle className="shrink-0" />
       </header>
+
+      <EndStepBanner />
 
       {stats.games_count === 0 && (
         <div className="alert">

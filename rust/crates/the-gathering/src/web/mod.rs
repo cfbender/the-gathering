@@ -25,8 +25,8 @@ use crate::error::ApiError;
 use crate::state::AppState;
 
 use self::api::{
-    accounts, admin, cardid, cards, discord, games, imports, playgroups, rulings, server_logs,
-    stats, webcam,
+    accounts, admin, cardid, cards, discord, end_step, games, imports, playgroups, rulings,
+    server_logs, stats, webcam,
 };
 use self::auth::{require_admin, require_authenticated_user, require_sudo_mode};
 
@@ -117,6 +117,9 @@ pub fn router(state: AppState) -> Router {
         .route("/api/stats/commanders", get(stats::commanders))
         .route("/api/stats/salt", get(stats::salt))
         .route("/api/stats/commanders/{id}", get(stats::commander))
+        .route("/api/end-step/status", get(end_step::status))
+        .route("/api/end-step", get(end_step::show))
+        .route("/api/end-step/card", get(end_step::card))
         .route("/api/deck-chooser", get(games::deck_chooser_show))
         .route(
             "/api/deck-chooser/script",
@@ -259,6 +262,14 @@ pub fn router(state: AppState) -> Router {
         .route(
             "/api/admin/settings",
             get(accounts::admin_settings_show).patch(accounts::admin_settings_update),
+        )
+        .route(
+            "/api/admin/end-step",
+            get(end_step::admin_index).post(end_step::admin_create),
+        )
+        .route(
+            "/api/admin/end-step/{id}",
+            patch(end_step::admin_update).delete(end_step::admin_delete),
         )
         .route(
             "/api/admin/software-update",

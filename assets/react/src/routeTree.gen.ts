@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from "./routes/__root"
 import { Route as IndexRouteImport } from "./routes/index"
 import { Route as AdminRouteImport } from "./routes/admin"
 import { Route as ColorsRouteImport } from "./routes/colors"
+import { Route as EndStepRouteImport } from "./routes/end-step"
 import { Route as ImportRouteImport } from "./routes/import"
 import { Route as InviteRouteImport } from "./routes/invite"
 import { Route as LoginRouteImport } from "./routes/login"
@@ -56,6 +57,11 @@ const AdminRoute = AdminRouteImport.update({
 const ColorsRoute = ColorsRouteImport.update({
   id: "/colors",
   path: "/colors",
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EndStepRoute = EndStepRouteImport.update({
+  id: "/end-step",
+  path: "/end-step",
   getParentRoute: () => rootRouteImport,
 } as any)
 const ImportRoute = ImportRouteImport.update({
@@ -213,6 +219,7 @@ export interface FileRoutesByFullPath {
   "/": typeof IndexRoute
   "/admin": typeof AdminRouteWithChildren
   "/colors": typeof ColorsRoute
+  "/end-step": typeof EndStepRoute
   "/import": typeof ImportRoute
   "/invite": typeof InviteRoute
   "/login": typeof LoginRoute
@@ -248,6 +255,7 @@ export interface FileRoutesByTo {
   "/": typeof IndexRoute
   "/admin": typeof AdminRouteWithChildren
   "/colors": typeof ColorsRoute
+  "/end-step": typeof EndStepRoute
   "/import": typeof ImportRoute
   "/invite": typeof InviteRoute
   "/login": typeof LoginRoute
@@ -284,6 +292,7 @@ export interface FileRoutesById {
   "/": typeof IndexRoute
   "/admin": typeof AdminRouteWithChildren
   "/colors": typeof ColorsRoute
+  "/end-step": typeof EndStepRoute
   "/import": typeof ImportRoute
   "/invite": typeof InviteRoute
   "/login": typeof LoginRoute
@@ -321,6 +330,7 @@ export interface FileRouteTypes {
     | "/"
     | "/admin"
     | "/colors"
+    | "/end-step"
     | "/import"
     | "/invite"
     | "/login"
@@ -356,6 +366,7 @@ export interface FileRouteTypes {
     | "/"
     | "/admin"
     | "/colors"
+    | "/end-step"
     | "/import"
     | "/invite"
     | "/login"
@@ -391,6 +402,7 @@ export interface FileRouteTypes {
     | "/"
     | "/admin"
     | "/colors"
+    | "/end-step"
     | "/import"
     | "/invite"
     | "/login"
@@ -427,6 +439,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdminRoute: typeof AdminRouteWithChildren
   ColorsRoute: typeof ColorsRoute
+  EndStepRoute: typeof EndStepRoute
   ImportRoute: typeof ImportRoute
   InviteRoute: typeof InviteRoute
   LoginRoute: typeof LoginRoute
@@ -472,6 +485,13 @@ declare module "@tanstack/react-router" {
       path: "/colors"
       fullPath: "/colors"
       preLoaderRoute: typeof ColorsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    "/end-step": {
+      id: "/end-step"
+      path: "/end-step"
+      fullPath: "/end-step"
+      preLoaderRoute: typeof EndStepRouteImport
       parentRoute: typeof rootRouteImport
     }
     "/import": {
@@ -715,6 +735,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRoute: AdminRouteWithChildren,
   ColorsRoute: ColorsRoute,
+  EndStepRoute: EndStepRoute,
   ImportRoute: ImportRoute,
   InviteRoute: InviteRoute,
   LoginRoute: LoginRoute,

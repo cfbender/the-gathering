@@ -26,6 +26,7 @@ import { getPlayers, invalidateGameRelated, linkUserPlayer } from "@/features/ga
 import type { PlayerSummary } from "@/features/games/games"
 import { AiRulingsSettings } from "./ai-rulings-settings"
 import { ComprehensiveRules } from "./comprehensive-rules"
+import { AdminEndStepSection } from "./end-step-admin"
 import { SoftwareUpdate } from "./software-update"
 
 interface Data<T> {
@@ -153,6 +154,7 @@ export function AdminSettingsPage() {
         onSuccess={() => toggleRegistration.mutate(toggleRegistration.variables ?? false)}
       />
       <StatsCutoff settings={settings.data} />
+      <AdminEndStepSection />
       <AiRulingsSettings />
       <SoftwareUpdate />
     </div>

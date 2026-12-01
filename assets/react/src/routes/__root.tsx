@@ -1,4 +1,4 @@
-import type { QueryClient } from "@tanstack/react-query"
+import { useQuery, type QueryClient } from "@tanstack/react-query"
 import {
   Link,
   Outlet,
@@ -13,6 +13,7 @@ import {
   Layers,
   Menu,
   Palette,
+  Sparkles,
   Upload,
   Users,
   UsersRound,
@@ -22,6 +23,7 @@ import { EmptyPanel } from "@/components/app-shell"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import { UserMenu } from "@/components/user-menu"
+import { endStepStatusQueryOptions } from "@/features/end-step/end-step"
 import { PlaygroupSwitcher } from "@/features/playgroups/playgroup-switcher"
 import { requireUser, useCurrentUser } from "@/lib/auth"
 import { cn } from "@/lib/cn"
@@ -72,7 +74,7 @@ const navItems = [
   { to: "/import" as const, label: "Import", icon: Upload, adminOnly: true },
 ]
 
-function navItemActive(pathname: string, to: (typeof navItems)[number]["to"]) {
+function navItemActive(pathname: string, to: string) {
   return pathname === to || pathname.startsWith(`${to}/`)
 }
 
@@ -115,6 +117,11 @@ function RootLayout() {
   }, [pathname])
 
   const user = session.data
+  const endStep = useQuery({
+    ...endStepStatusQueryOptions,
+    enabled: Boolean(user && user.playgroup_id !== null),
+  })
+  const showEndStep = Boolean(endStep.data?.active)
   const items = navItems.filter((item) => !item.adminOnly || user?.role === "admin")
 
   if (showingTable) return <TableShell />
@@ -153,6 +160,20 @@ function RootLayout() {
                     {item.label}
                   </Link>
                 ))}
+                {showEndStep && (
+                  <Link
+                    to="/end-step"
+                    className={cn(
+                      "focus-visible:ring-primary/35 inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-2 text-sm leading-5 font-bold whitespace-nowrap transition-colors focus-visible:ring-2 focus-visible:outline-none",
+                      navItemActive(pathname, "/end-step")
+                        ? "text-primary-content bg-[color-mix(in_oklch,var(--color-primary),var(--color-base-100)_18%)]"
+                        : "text-primary bg-primary/10 hover:bg-primary/20",
+                    )}
+                  >
+                    <Sparkles className="size-3.5 shrink-0" aria-hidden="true" />
+                    End Step
+                  </Link>
+                )}
               </nav>
 
               <div className="ml-2 hidden xl:block">
@@ -187,6 +208,17 @@ function RootLayout() {
                           {item.label}
                         </Link>
                       ))}
+                      {showEndStep && (
+                        <Link
+                          to="/end-step"
+                          activeProps={{ className: "bg-base-200 text-primary" }}
+                          className="btn btn-ghost text-primary justify-start"
+                          onClick={() => setMobileMenuOpen(false)}
+                        >
+                          <Sparkles className="size-4" />
+                          End Step
+                        </Link>
+                      )}
                     </nav>
                     <div className="border-base-300 mt-3 flex items-center justify-end border-t pt-3">
                       <ThemeToggle onSelect={() => setMobileMenuOpen(false)} />

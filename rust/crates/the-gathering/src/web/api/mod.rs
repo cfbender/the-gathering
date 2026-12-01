@@ -6,6 +6,7 @@ pub mod audit;
 pub mod cardid;
 pub mod cards;
 pub mod discord;
+pub mod end_step;
 pub mod games;
 pub mod imports;
 pub mod playgroups;
