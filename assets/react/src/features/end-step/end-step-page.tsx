@@ -953,7 +953,7 @@ function SaltSlide({ player }: { player: PlayerRecap }) {
       <div className="grid gap-3 sm:grid-cols-2">
         {salt.best_vibe_game && (
           <div className="bg-base-100/70 border-secondary/35 rounded-xl border p-4">
-            <p className="text-secondary text-xs font-bold uppercase">Radest night</p>
+            <p className="text-secondary text-xs font-bold uppercase">Raddest night</p>
             <p className="mt-1 font-bold">
               {formatShortDate(salt.best_vibe_game.played_at)} ·{" "}
               {salt.best_vibe_game.average_satisfaction}/5
