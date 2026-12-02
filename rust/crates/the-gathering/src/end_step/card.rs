@@ -275,7 +275,7 @@ fn player_svg(payload: &RecapPayload, player: &PlayerRecap, hero_art: Option<&st
     let (label4, val4, sub4) = if let Some(cond) = player.win_conditions.first() {
         (
             "TOP WIN CONDITION",
-            truncate(&cond.label, 16),
+            cond.label.clone(),
             format!(
                 "{} win{}",
                 cond.games,
@@ -285,7 +285,7 @@ fn player_svg(payload: &RecapPayload, player: &PlayerRecap, hero_art: Option<&st
     } else if let Some(mvp) = player.mvp_cards.first() {
         (
             "MVP CARD",
-            truncate(&mvp.name, 16),
+            mvp.name.clone(),
             format!("Named MVP {}×", mvp.mentions),
         )
     } else if player.total_minutes > 0 {
@@ -499,6 +499,48 @@ fn playgroup_svg(payload: &RecapPayload, hero_art: Option<&str>) -> String {
     out
 }
 
+/// Word-wraps `text` into at most `max_lines` lines of `max_chars` characters, ellipsizing if needed.
+fn wrap_lines(text: &str, max_chars: usize, max_lines: usize) -> Vec<String> {
+    let mut out: Vec<String> = Vec::new();
+    let mut current = String::new();
+    let words: Vec<&str> = text.split_whitespace().collect();
+    for (idx, word) in words.iter().enumerate() {
+        let candidate = if current.is_empty() {
+            (*word).to_owned()
+        } else {
+            format!("{current} {word}")
+        };
+        if candidate.chars().count() <= max_chars {
+            current = candidate;
+        } else if current.is_empty() {
+            out.push(truncate(word, max_chars));
+            if out.len() == max_lines {
+                return out;
+            }
+        } else {
+            out.push(std::mem::take(&mut current));
+            if out.len() == max_lines {
+                if let Some(last) = out.last_mut() {
+                    let remaining = words.get(idx..).unwrap_or_default().join(" ");
+                    if !remaining.is_empty() {
+                        *last = truncate(&format!("{last} {remaining}"), max_chars);
+                    }
+                }
+                return out;
+            }
+            current = if word.chars().count() > max_chars {
+                truncate(word, max_chars)
+            } else {
+                (*word).to_owned()
+            };
+        }
+    }
+    if !current.is_empty() && out.len() < max_lines {
+        out.push(current);
+    }
+    out
+}
+
 #[allow(clippy::too_many_arguments)]
 fn draw_tile(
     out: &mut String,
@@ -522,13 +564,57 @@ fn draw_tile(
         y + 38,
         escape(label)
     );
-    let _ = writeln!(
-        out,
-        r#"    <text x="{}" y="{}" font-size="36" font-weight="bold" fill="{accent}">{}</text>"#,
-        x + 24,
-        y + 98,
-        escape(value)
-    );
+
+    // Fit `value` inside `width - 48` px (~252 px on a 300 px tile) by scaling down for medium
+    // labels ("Combat Damage", "Infinite Combo") and wrapping to 2 lines for longer ones
+    // ("Commander Damage", "On-card Alternate Win Con") so text never overflows the tile.
+    let chars = value.chars().count();
+    if chars <= 10 {
+        let _ = writeln!(
+            out,
+            r#"    <text x="{}" y="{}" font-size="36" font-weight="bold" fill="{accent}">{}</text>"#,
+            x + 24,
+            y + 98,
+            escape(value)
+        );
+    } else if chars <= 15 {
+        let font_size = if chars <= 12 {
+            28
+        } else if chars <= 14 {
+            25
+        } else {
+            23
+        };
+        let _ = writeln!(
+            out,
+            r#"    <text x="{}" y="{}" font-size="{font_size}" font-weight="bold" fill="{accent}">{}</text>"#,
+            x + 24,
+            y + 94,
+            escape(value)
+        );
+    } else {
+        let wrapped = wrap_lines(value, 17, 2);
+        if let [only] = wrapped.as_slice() {
+            let _ = writeln!(
+                out,
+                r#"    <text x="{}" y="{}" font-size="22" font-weight="bold" fill="{accent}">{}</text>"#,
+                x + 24,
+                y + 94,
+                escape(only)
+            );
+        } else {
+            for (idx, line) in wrapped.iter().enumerate() {
+                let line_y = y + 76 + i64::try_from(idx).unwrap_or(0) * 26;
+                let _ = writeln!(
+                    out,
+                    r#"    <text x="{}" y="{line_y}" font-size="22" font-weight="bold" fill="{accent}">{}</text>"#,
+                    x + 24,
+                    escape(line)
+                );
+            }
+        }
+    }
+
     let _ = writeln!(
         out,
         r##"    <text x="{}" y="{}" font-size="14" fill="#cfc8de">{}</text>"##,
@@ -574,12 +660,12 @@ mod tests {
     use super::*;
     use crate::db::UtcDateTime;
     use crate::end_step::model::{
-        PaceRecap, PlaygroupRecap, PoliticsRecap, RecordSummary, TableArchetype,
+        ConditionCount, PaceRecap, PlaygroupRecap, PoliticsRecap, RecordSummary, TableArchetype,
     };
 
     #[test]
     fn renders_player_share_card_png() {
-        let payload = RecapPayload {
+        let mut payload = RecapPayload {
             year: 2026,
             playgroup_id: 1,
             playgroup_name: "Friday Pod".into(),
@@ -614,7 +700,11 @@ mod tests {
                 signature_identity: None,
                 untouched_colors: vec![],
                 cursed_color: None,
-                win_conditions: vec![],
+                win_conditions: vec![ConditionCount {
+                    condition: "combat_damage".into(),
+                    label: "Combat Damage".into(),
+                    games: 7,
+                }],
                 loss_conditions: vec![],
                 mvp_cards: vec![],
                 elo: None,
@@ -655,7 +745,25 @@ mod tests {
         };
 
         let document = svg(&payload, None);
+        assert!(document.contains(
+            r##"font-size="25" font-weight="bold" fill="#d95b7a">Combat Damage</text>"##
+        ));
         let png = rasterize(&document).unwrap();
         assert!(png.starts_with(&[0x89, b'P', b'N', b'G']));
+
+        // Multi-line wrap for longer labels like "On-card Alternate Win Con".
+        payload.player.as_mut().unwrap().win_conditions = vec![ConditionCount {
+            condition: "alternate_win_con".into(),
+            label: "On-card Alternate Win Con".into(),
+            games: 4,
+        }];
+        let long_doc = svg(&payload, None);
+        assert!(long_doc.contains("On-card Alternate"));
+        assert!(long_doc.contains("Win Con"));
+        assert!(
+            rasterize(&long_doc)
+                .unwrap()
+                .starts_with(&[0x89, b'P', b'N', b'G'])
+        );
     }
 }
